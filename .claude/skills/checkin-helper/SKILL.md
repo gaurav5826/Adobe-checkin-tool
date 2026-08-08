@@ -31,18 +31,22 @@ concrete pull queries and `config/content-preferences.md` for how to write.
 
 ### B — Gather
 
-4. **Confirm cycle name, the gather time period, and goal status** (ask these up
-   front):
+4. **Confirm the cycle name and gather time period** (the only up-front asks):
    - **Cycle name** — format `<Year> <Month>` (e.g. `2026 August`).
    - **Time period** — the explicit **start and end dates to gather work from**
      (PRs / tickets / messages). Default: since the prior cycle's end. **All
-     evidence gathering is scoped to this window** — confirm it before gathering.
-   - **Goal status** — each goal on-track / at-risk / behind (drives blocker digging).
+     evidence gathering is scoped to this window.**
+   *(Goal status is inferred from evidence in the next step — don't ask for it.)*
 5. **Gather evidence** via the recipes; **resolve identities first** (don't
    hardcode). GitHub multi-pass (opened / merged-in-window / open-updated /
    closed-unmerged / reviews-given) for **every** handle × org incl. any
    enterprise host; JIRA resolved/open + counts; Slack, Outlook, SharePoint,
-   Confluence. For **at-risk / behind goals**, also pull **blocker evidence**.
+   Confluence.
+   - **Infer each goal's status from its own evidence** (via its epic/filter in
+     config: resolved vs open tickets, overdue vs due dates). **Default on-track.**
+     For any goal the evidence shows **at-risk / behind**, also pull **blocker
+     evidence** (JIRA/Slack) so it can be explained factually. Don't ask mid-run —
+     the user confirms/corrects at the final review (step 12).
 6. **Elicit non-system facts (drives Impact — don't skip).** Ask briefly for the
    high-impact facts not in any system: which **customers** the work served;
    **adoption/usage**; **delivered ahead of deadline?**; **recognition**;

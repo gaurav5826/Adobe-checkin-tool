@@ -27,11 +27,13 @@
 ## Confluence / Wiki
 - Space(s): `<SPACE-KEY or URL>`
 
-## Goal status (optional — drives evidence gathering)
-- For each goal, note its status so the skill knows where to dig:
-  `Goal A = on-track` · `Goal B = at-risk` · `Goal C = behind`
-- For at-risk/behind goals, the skill looks for blocker evidence (JIRA
-  blockers/comments, Slack threads) to explain what's getting in the way.
+## Goals -> epics/filters (so the tool can INFER status — no need to ask you)
+- Map each goal to its JIRA epic / saved filter. The tool then **infers status
+  from the evidence** (resolved vs open tickets, overdue vs due) and **defaults
+  to on-track**; it only digs for blockers when the evidence shows at-risk/behind.
+  `Goal A = <EPIC-1>` · `Goal B = <EPIC-2>` · `Goal C = <saved-filter-id>`
+- (Optional) override a status here only if you disagree with the inference:
+  `Goal C status = behind`
 
 ## Official check-in guide (optional, LOCAL only — never commit)
 - If your org publishes a check-in guide (often confidential), keep it OUTSIDE
