@@ -53,8 +53,11 @@ concrete pull queries and `config/content-preferences.md` for how to write.
    closed-unmerged / reviews-given) for **every** handle × org incl. any
    enterprise host; JIRA resolved/open + counts; Slack, Outlook, SharePoint,
    Confluence.
-   - **Infer each goal's status from its own evidence** (via its epic/filter in
-     config: resolved vs open tickets, overdue vs due dates). **Default on-track.**
+   - Evidence is selected **only by the window** (your tickets/PRs in
+     `<START>..<END>`), never by epic — an epic is just a ticket's parent and
+     usually spans months beyond the window.
+   - **Infer each goal's status from the in-window evidence you placed under that
+     goal** (resolved vs open tickets, overdue vs due dates). **Default on-track.**
      For any goal the evidence shows **at-risk / behind**, also pull **blocker
      evidence** (JIRA/Slack) so it can be explained factually. Don't ask mid-run —
      the user confirms/corrects at the final review (step 12).

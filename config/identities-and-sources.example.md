@@ -14,7 +14,9 @@
 - Project key(s): `<PROJECT>[, <PROJECT2>]` (comma-separated; used as `project in (...)`)
 - Base URL: `<https://jira.example.com/browse/>`
 - Assignee identity: `currentUser()` (or `<jira-username>`)
-- Saved filters / epics (optional, map to goals): `<saved-filter-id>`, `<EPIC-1 = goal A>`, `<EPIC-2 = goal B>`
+- Saved filters (optional, extra queries to run in addition to the defaults): `<saved-filter-id>`
+- Epics are only a ticket's parent (and often span ~6 months), so they are **not**
+  used to select evidence or map goals. Evidence = your tickets/PRs in the window.
 
 ## Slack
 - Team channel(s): `<#your-team-channel>`
@@ -27,11 +29,11 @@
 ## Confluence / Wiki
 - Space(s): `<SPACE-KEY or URL>`
 
-## Goals -> epics/filters (so the tool can INFER status — no need to ask you)
-- Map each goal to its JIRA epic / saved filter. The tool then **infers status
-  from the evidence** (resolved vs open tickets, overdue vs due) and **defaults
-  to on-track**; it only digs for blockers when the evidence shows at-risk/behind.
-  `Goal A = <EPIC-1>` · `Goal B = <EPIC-2>` · `Goal C = <saved-filter-id>`
+## Goal status (the tool INFERS it — no need to ask you)
+- The tool groups your in-window tickets/PRs into units of work, places each under
+  a goal by what the work is, and **infers status from the evidence** (resolved vs
+  open, overdue vs due). It **defaults to on-track** and only digs for blockers
+  when the evidence shows at-risk/behind.
 - (Optional) override a status here only if you disagree with the inference.
   Label it with the cycle; it's ignored in any other cycle — delete it when the
   next cycle starts: `2026-Year-end: Goal C status = behind`
