@@ -81,7 +81,9 @@ concrete pull queries and `config/content-preferences.md` for how to write.
    - **Behind/at-risk goals:** state the blocker plainly (the form asks for it).
    - **Trajectory:** for goals continued from last cycle, show committed -> delivered.
    - **Count accomplishments (units), not PR volume**; numbers stay in the Evidence
-     sheet, not the prose.
+     sheet, not the prose. If the form asks for metrics / "from → to" results,
+     express them as milestones or before → after state changes, with no counts
+     (see `content-preferences.md`).
 9. **Produce two artifacts by curating from the pool** (promote the strongest —
    never delete from the pool) into `output/<cycle>/`:
    - `answers.md` — narrative to paste in the form. One section per question in

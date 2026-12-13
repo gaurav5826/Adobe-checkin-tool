@@ -27,7 +27,8 @@ form's structure and tone. Wording only — no data gathering.
   or drop details.
 - **No vanity metrics in the prose** — no self PR counts ("I merged N PRs"), no
   brag denominators ("only 1 revert", "1 reopened ticket"). Granular numbers
-  belong in the Evidence sheet, not here.
+  belong in the Evidence sheet, not here. If the form asks for metrics / "from →
+  to" results, use milestones or before → after state changes, not counts.
 - **No internal release version numbers / release counts** — say "took part in
   and owned various releases."
 - **Don't call out routine ceremonies** (testathon, standups) as separate

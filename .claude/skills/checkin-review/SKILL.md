@@ -34,7 +34,7 @@ to verify claims. If nothing is provided, ask for the Answers (or point to
 | # | Factor | Weight | Looks for |
 |---|---|:--:|---|
 | 7 | Evidence & traceability | 1 | Claims backed by tickets/PRs; proof sheet present |
-| 8 | Honesty & credibility | 1 | No overclaiming; in-progress marked; no vanity metrics; defensible |
+| 8 | Honesty & credibility | 1 | No overclaiming; in-progress marked; no vanity metrics or judgement-inviting counts in prose (results as milestones / before → after); defensible |
 | 9 | Clarity & structure | 1 | Readable, organized by goals, right length |
 | 10 | Goal & form alignment | 1 | Results map to stated goals; goals are outcome-shaped; every part of each form question is answered |
 | 11 | Tone & altitude | 1 | Professional, level-appropriate, any manager asks sensible, not inflated |

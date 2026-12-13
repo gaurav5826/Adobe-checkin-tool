@@ -22,6 +22,12 @@ How the Check-in writing should read. Adjust to taste.
 - **No internal release numbers/counts** (version numbers, "shipped N releases") —
   say "took part in and owned various releases."
 - **Count accomplishments (units of work), not PR/commit volume.**
+- **When the form asks for "metrics" / "from → to" results, use no counts.**
+  Express each result as a **milestone** ("shipped to GA", "delivered on time for
+  the release") or a **before → after change in state** ("manual → automated",
+  "blocked → unblocked for customers", "flaky → stable"). Numbers that invite
+  judgement (PRs, bugs, reverts, tickets, releases) never appear in the prose; a
+  number goes in only if the user adds it themselves.
 
 **Honesty & scope**
 - **Status:** mark in-progress as in-progress; never claim unshipped as delivered.
