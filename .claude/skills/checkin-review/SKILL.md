@@ -11,7 +11,7 @@ Score only what the answers actually support; flag unverifiable claims rather
 than rewarding them.
 
 ## Input
-The Answers (goals + Q1/Q2/Q3). If an Evidence proof sheet is available, use it
+The Answers (one section per form question — see `config/form-templates.md`). If an Evidence proof sheet is available, use it
 to verify claims. If nothing is provided, ask for the Answers (or point to
 `output/<cycle>/answers.md`). Read `references/performance-principles.md` and
 `config/content-preferences.md` so scoring is consistent with the rest of the pack.
@@ -36,9 +36,9 @@ to verify claims. If nothing is provided, ask for the Answers (or point to
 | 7 | Evidence & traceability | 1 | Claims backed by tickets/PRs; proof sheet present |
 | 8 | Honesty & credibility | 1 | No overclaiming; in-progress marked; no vanity metrics; defensible |
 | 9 | Clarity & structure | 1 | Readable, organized by goals, right length |
-| 10 | Goal alignment | 1 | Results map to stated goals; goals are outcome-shaped |
-| 11 | Tone & altitude | 1 | Professional, level-appropriate, Q3 asks sensible, not inflated |
-| 12 | Growth & self-awareness (Q2) | 1 | Genuine growth + honest development areas |
+| 10 | Goal & form alignment | 1 | Results map to stated goals; goals are outcome-shaped; every part of each form question is answered |
+| 11 | Tone & altitude | 1 | Professional, level-appropriate, any manager asks sensible, not inflated |
+| 12 | Growth & self-awareness | 1 | Genuine growth + honest development areas |
 
 **Score anchors:** 1-3 weak/below · 4-6 meets/adequate · 7-8 strong/above average · 9-10 exceptional/rare.
 

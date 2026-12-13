@@ -1,6 +1,10 @@
 # Check-in — Answers (TEMPLATE)
 **<Your Name>** · <Title> · <Team>
 
+<!-- Fallback structure. When config/form-templates.md exists, write one section
+per form question instead (the form's wording as the heading, in its order) and
+use the sections below only as a style reference. -->
+
 Paste each section into its form box. Attach the Evidence PDF separately.
 
 ---

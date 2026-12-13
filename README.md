@@ -51,8 +51,10 @@ prerequisites, what it pulls from each, and the query recipes.
 2. Copy `config/form-templates.example.md` to `config/form-templates.md` and
    paste the literal wording of your Check-in form (also gitignored).
 3. Skim `config/content-preferences.md` and adjust to taste.
-4. Make sure the skills are discoverable: either run Claude Code from this repo,
-   or symlink all five into your user skills dir:
+4. Make sure the skills are discoverable:
+   - **Simplest (any tool):** start Claude Code / Copilot CLI from this repo's
+     folder — both read `.claude/skills/` and `.claude/agents/` from the project.
+   - **Claude Code, from anywhere:** symlink them into your user dirs:
    ```
    mkdir -p ~/.claude/skills
    for s in checkin-helper checkin-review checkin-rephrase checkin-recognition checkin-convo-prep; do
@@ -63,13 +65,15 @@ prerequisites, what it pulls from each, and the query recipes.
      ln -sfn "$PWD/.claude/agents/$a" ~/.claude/agents/$a
    done
    ```
+   - **Copilot CLI, from anywhere:** it doesn't read `~/.claude/`; symlink the
+     skills into `~/.copilot/skills/` instead (same loop, different target).
 
 ## Usage — workflow (each cycle)
 
 Nothing is submitted automatically; you review and paste into the form yourself.
 
 ```
-SETUP (once) -> checkin-helper -> checkin-recognition -> [ checkin-review <-> checkin-rephrase ] -> SUBMIT -> checkin-convo-prep
+SETUP (once) -> checkin-helper -> checkin-recognition -> [ checkin-review <-> checkin-rephrase ] -> SUBMIT -> FINALIZE -> checkin-convo-prep
                  (draft)           (enrich)                       loop until clean
 ```
 
@@ -84,9 +88,14 @@ SETUP (once) -> checkin-helper -> checkin-recognition -> [ checkin-review <-> ch
 3. **`/checkin-recognition` — enrich.** Adds a Recognition block to the Evidence. Run before review so it gets graded.
 4. **`/checkin-review` <-> `/checkin-rephrase` — grade, in a loop.** Review scores the draft and tags fixes `[wording]` vs `[real work]`. For each `[wording]` fix, rephrase that section and re-run review. Stop when the score plateaus / only `[real work]` gaps remain (those are for next cycle, not the doc).
 5. **Submit.** Paste Answers by rich-copying from the `.html` (keeps bold + bullets); attach the Evidence PDF.
-6. **`/checkin-convo-prep` — rehearse** before the manager conversation.
+6. **Finalize.** Save exactly what you submitted (including any manual edits) back into `output/<cycle>/answers.md` / `evidence.md`. The next cycle builds on this folder — if it holds an older draft, next cycle's continuity is wrong.
+7. **`/checkin-convo-prep` — rehearse** before the manager conversation.
 
-Mental model: *draft -> enrich -> (grade <-> tighten)^n -> submit -> rehearse.* Only step 4 loops.
+Mental model: *draft -> enrich -> (grade <-> tighten)^n -> submit -> finalize -> rehearse.* Only step 4 loops.
+
+Each cycle is a folder `output/<Year>-<Label>/` (no spaces, e.g. `2026-Year-end`).
+The answers follow the questions in `config/form-templates.md` — update it when
+the form changes (mid-year and year-end forms can differ).
 
 ## Agents (one-command orchestration)
 
@@ -94,7 +103,7 @@ Two optional agents run the skills in order, so you don't invoke them one by one
 - **`checkin-create-agent`** — the full pipeline (`checkin-helper` -> `checkin-recognition`
   -> the `checkin-review` <-> `checkin-rephrase` loop) -> review-ready drafts. Run
   **interactively** (it asks the ~5 non-system facts up front, then runs). e.g.
-  "prepare my 2026 August check-in" (cycle name = `<Year> <Month>`).
+  "prepare my 2026-Year-end check-in" (cycle name = `<Year>-<Label>`, no spaces).
 - **`checkin-polish-agent`** — just the grade-and-tighten loop on an existing draft.
   e.g. "polish my check-in". Needs no input; safe to run in the background.
 

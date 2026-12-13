@@ -5,8 +5,10 @@ description: Prepare a periodic performance Check-in. Gathers real evidence from
 
 # Check-in Helper
 
-Repo root = two levels up from this file (dir with `config/`, `templates/`,
-`scripts/`, `references/`). Read `references/sources-and-connections.md` for the
+Repo root = the directory containing `config/`, `templates/`, `scripts/`,
+`references/` — two levels up from this file's **real** path (resolve symlinks,
+e.g. `realpath`), or the current directory if it has those folders. Read paths
+below relative to it. Read `references/sources-and-connections.md` for the
 concrete pull queries and `config/content-preferences.md` for how to write.
 
 ## Steps
@@ -20,22 +22,31 @@ concrete pull queries and `config/content-preferences.md` for how to write.
 2. **Load config & guidance.** Read `config/identities-and-sources.md`,
    `config/content-preferences.md`, `references/performance-principles.md`,
    `references/check-in-writing-guide.md`, and — if present —
-   `config/form-templates.md` (answer the literal form questions) and the
-   `guide_path` guide (authoritative framing/examples; keep local, never commit).
+   `config/form-templates.md` (**the literal form questions — the Answers mirror
+   them exactly**: one section per form question, in the form's order and wording,
+   whatever the count) and the `guide_path` guide (authoritative framing/examples;
+   keep local, never commit). If `form-templates.md` is missing, ask the user to
+   paste the current form questions rather than assuming the template's sections.
    If `identities-and-sources.md` is missing, tell the user to copy the
-   `.example.md` and fill it — never guess.
-3. **Load prior cycle (continuity).** If an earlier `output/<prev-cycle>/` exists
-   (`answers.md` + `evidence-pool.md`), use it to **roll goals forward** (update
+   `.example.md` and fill it — never guess. Goal-status overrides in config apply
+   **only** if labelled for the current cycle; ignore ones left from an earlier
+   cycle.
+3. **Load prior cycle (continuity).** The prior cycle is the one named in config
+   (`Prior cycle`), else the most recent `output/<cycle>/` by date — confirm it
+   with the user. Ignore folders marked draft/unsubmitted. Use its `answers.md`
+   (the **submitted** text) + `evidence-pool.md` to **roll goals forward** (update
    status), enable **trajectory** ("committed to X -> delivered Y"), and gather
    only **what's new** since it. Otherwise this is the first cycle.
 
 ### B — Gather
 
 4. **Confirm the cycle name and gather time period** (the only up-front asks):
-   - **Cycle name** — format `<Year> <Month>` (e.g. `2026 August`).
+   - **Cycle name** — `<Year>-<Label>`, no spaces (e.g. `2026-Mid-year`,
+     `2026-Year-end`); it becomes the `output/<cycle>/` folder name.
    - **Time period** — the explicit **start and end dates to gather work from**
-     (PRs / tickets / messages). Default: since the prior cycle's end. **All
-     evidence gathering is scoped to this window.**
+     (PRs / tickets / messages). Default: the day after the prior cycle's end
+     through today. **All evidence gathering is scoped to this window — both
+     ends.**
    *(Goal status is inferred from evidence in the next step — don't ask for it.)*
 5. **Gather evidence** via the recipes; **resolve identities first** (don't
    hardcode). GitHub multi-pass (opened / merged-in-window / open-updated /
@@ -73,12 +84,15 @@ concrete pull queries and `config/content-preferences.md` for how to write.
      sheet, not the prose.
 9. **Produce two artifacts by curating from the pool** (promote the strongest —
    never delete from the pool) into `output/<cycle>/`:
-   - `answers.md` (from `templates/answers.md`) — narrative to paste in the form.
+   - `answers.md` — narrative to paste in the form. One section per question in
+     `config/form-templates.md`, using the form's wording as the heading;
+     `templates/answers.md` is the fallback structure and style reference.
    - `evidence.md` (from `templates/evidence.md`) — proof sheet: tables of
      clickable JIRA/PR links + status; where counts/receipts live.
-10. **Render** with `python3 scripts/md2pdf.py <file.md>` — writes `.html` + `.pdf`
-    (auto-detects a Chromium browser; leaves HTML with a note if none). Keep
-    `.md`/`.html`/`.pdf` in sync.
+10. **Render** with `python3 scripts/md2pdf.py "<file.md>"` — writes `.html` +
+    `.pdf` (auto-detects a Chromium browser; leaves HTML with a note if none).
+    Re-render after **every** edit to a `.md` (including by `checkin-recognition`
+    and `checkin-rephrase`) so `.md`/`.html`/`.pdf` stay in sync.
 
 ### D — Finish
 
@@ -88,6 +102,11 @@ concrete pull queries and `config/content-preferences.md` for how to write.
 12. **Present, don't submit.** Show the drafts. Remind: paste the Answers by
     rich-copying the rendered `.html` (keeps bold + bullets; pasting markdown shows
     literal `-`/`**`), and attach the Evidence PDF. Never post or submit.
+13. **Finalize (after the user submits).** Ask the user to confirm what they
+    actually submitted, and save that final text back into
+    `output/<cycle>/answers.md` / `evidence.md` (re-render). Any manual edits made
+    outside the tool must land here — the next cycle builds on this folder, so it
+    must hold the **submitted** version, not an earlier draft.
 
 ## Companions
 - `checkin-review` — grade the finished draft as a senior manager (12 weighted

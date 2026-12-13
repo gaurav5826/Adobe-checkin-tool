@@ -27,9 +27,11 @@ never invent, and never paraphrase a neutral message into praise.
 4. For each item capture: **who** (name/role), **date**, **source + link**, and a
    short **verbatim** quote (trim, don't reword). Drop anything not clearly
    positive recognition. De-duplicate.
-5. Produce a **Recognition** block (markdown) to add to the Evidence sheet — a
-   short list: `> "quote" — Name, source (date)`. If nothing solid is found, say
-   so plainly rather than padding.
+5. Produce a **Recognition** block (markdown) — a short list:
+   `> "quote" — Name, source (date)`. If nothing solid is found, say so plainly
+   rather than padding. With the user's OK, add it to
+   `output/<cycle>/evidence.md` under a `## Recognition` heading and re-render:
+   `python3 scripts/md2pdf.py "output/<cycle>/evidence.md"`.
 
 ## Guardrails
 - Only real, attributable quotes. Never fabricate, and never inflate a neutral

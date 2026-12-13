@@ -24,7 +24,7 @@ prompts too (keep it local).
    (priorities, specific feedback, what growth looks like next). Per
    content-preferences, for early-career avoid asks that read as reaching
    (lead/mentor) or as wanting to leave the project (more cross-team).
-4. **Steering growth/feedback (Q2/Q3) verbally.** A line or two: own a growth area
+4. **Steering the growth and feedback discussion verbally.** A line or two: own a growth area
    honestly; keep manager feedback constructive and specific.
 
 ## Guardrails
