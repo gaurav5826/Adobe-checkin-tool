@@ -95,12 +95,12 @@ present **units**, not raw PRs (100 PRs may be ~30 units).
 ### JIRA — metrics + themes (JQL)
 Assignee `currentUser()`, window `<START>`..`<END>`:
 ```
-project=<PROJECT> AND assignee=currentUser() AND statusCategory=Done AND resolutiondate>="<START>" AND resolutiondate<="<END>"   # resolved
+project in (<PROJECTS>) AND assignee=currentUser() AND statusCategory=Done AND resolutiondate>="<START>" AND resolutiondate<="<END>"   # resolved
   ... AND issuetype=Bug                                     # bugs fixed
   ... AND priority in (Critical,Blocker)                    # high-priority delivered
   ... AND (summary~"XSS" OR summary~"VULN" OR summary~"vulnerab" OR summary~"XXE" OR summary~"unauthenticated")  # security
-project=<PROJECT> AND assignee=currentUser() AND statusCategory!=Done AND updated>="<START>"   # open / in-progress (mark honestly)
-project=<PROJECT> AND assignee=currentUser() AND status WAS Reopened DURING ("<START>", "<END>")   # rework signal
+project in (<PROJECTS>) AND assignee=currentUser() AND statusCategory!=Done AND updated>="<START>"   # open / in-progress (mark honestly)
+project in (<PROJECTS>) AND assignee=currentUser() AND status WAS Reopened DURING ("<START>", "<END>")   # rework signal
 ```
 Page through results (REST `startAt`/`maxResults`, or the tool's limit option)
 until all are read — don't stop at the first page.

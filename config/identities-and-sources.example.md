@@ -11,7 +11,7 @@
 - Key repos your work spans: `<repo-a>`, `<repo-b>`, `<repo-c>`
 
 ## JIRA
-- Project key: `<PROJECT>`
+- Project key(s): `<PROJECT>[, <PROJECT2>]` (comma-separated; used as `project in (...)`)
 - Base URL: `<https://jira.example.com/browse/>`
 - Assignee identity: `currentUser()` (or `<jira-username>`)
 - Saved filters / epics (optional, map to goals): `<saved-filter-id>`, `<EPIC-1 = goal A>`, `<EPIC-2 = goal B>`
